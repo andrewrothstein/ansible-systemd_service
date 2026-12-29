@@ -1,3 +1,7 @@
 ---
+# Installed from git at fixed commits rather than through Ansible Galaxy.
+# v1.0.1
 - name: andrewrothstein.service_account
-  version: v1.0.0
+  src: https://github.com/andrewrothstein/ansible-service_account.git
+  scm: git
+  version: f3548800a27f35f6a50553d25c1e7c3ab444995f

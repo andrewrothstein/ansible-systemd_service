@@ -22,7 +22,7 @@ ConditionFileIsExecutable={{ systemd_service_def.stop.exe }}
 StartLimitInterval={{ systemd_service_def.start_limit.interval }}
 {% endif %}
 {% if systemd_service_def.start_limit.burst is defined %}
-StartLimitInterval={{ systemd_service_def.start_limit.burst }}
+StartLimitBurst={{ systemd_service_def.start_limit.burst }}
 {% endif %}
 {% endif %}
 {% if systemd_service_def.env is defined %}
