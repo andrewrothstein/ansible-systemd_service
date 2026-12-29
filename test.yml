@@ -2,6 +2,14 @@
 - name: Testing andrewrothstein.systemd_service
   hosts: all
   tasks:
+    # container images without systemd lack this directory
+    - name: Mkdir /etc/systemd/system
+      become: true
+      become_user: root
+      ansible.builtin.file:
+        path: /etc/systemd/system
+        state: directory
+        mode: '755'
     - name: Executing andrewrothstein.systemd_service
       ansible.builtin.include_role:
         name: '{{ playbook_dir }}'
